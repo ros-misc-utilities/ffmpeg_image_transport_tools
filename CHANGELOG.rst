@@ -2,6 +2,15 @@
 Changelog for package ffmpeg_image_transport_tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* test working directory is no longer source dir
+* updated links and cleaned up formatting
+* removed repos file
+* added timestamp feature to uncompress_bag
+* fixed wrong message type (had no impact)
+* Contributors: Bernd Pfrommer
+
 3.0.1 (2025-08-22)
 ------------------
 * use new workflow with better handling of vcs_url
