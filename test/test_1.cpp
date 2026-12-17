@@ -46,9 +46,9 @@ static std::string make_commands(const std::vector<std::string> & topics)
 TEST(ffmpeg_image_transport_tools, test_1)
 {
   rclcpp::init(0, nullptr);
-  const std::string test_bag = "test_bag";
-  const std::string comp_bag = "comp_bag";
-  const std::string uncomp_bag = "uncomp_bag";
+  const std::string test_bag = "TEST_DATA_DIR/test_bag";
+  const std::string comp_bag = "TEST_DATA_DIR/comp_bag";
+  const std::string uncomp_bag = "TEST_DATA_DIR/uncomp_bag";
   const std::string opt_c = " -E encoder:libx264rgb -E crf:0";
   const std::vector<std::string> topics = {"/camera_0/image_raw", "/camera_1/image_raw"};
   const auto comp_topics = append(topics, "/ffmpeg");
