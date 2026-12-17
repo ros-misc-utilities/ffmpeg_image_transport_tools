@@ -133,8 +133,7 @@ if(BUILD_TESTING)
   find_package(ament_cmake_lint_cmake REQUIRED)
   find_package(ament_cmake_xmllint REQUIRED)
   find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(${PROJECT_NAME}_test test/test_1.cpp test/test_utils.cpp
-    WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}/test)
+  ament_add_gtest(${PROJECT_NAME}_test test/test_1.cpp test/test_utils.cpp)
   target_include_directories(${PROJECT_NAME}_test PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>)
@@ -144,6 +143,8 @@ if(BUILD_TESTING)
     rclcpp::rclcpp
     rosbag2_cpp::rosbag2_cpp
     rosbag2_storage::rosbag2_storage)
+  target_compile_definitions(${PROJECT_NAME}_test PRIVATE
+    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test")
   ament_copyright()
   ament_cppcheck(LANGUAGE c++)
   ament_cpplint(FILTERS "-build/include,-runtime/indentation_namespace")
